@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <style>
+      :root {
+        --bg: #fff;
+        --fg: #1d1d1f;
+        --muted: #6e6e73;
+        --line: #e5e5ea;
+        --seg: #f2f2f7;
+        --seg-on: #fff;
+        --accent: #5e5ce6;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1c1c1e;
+          --fg: #f5f5f7;
+          --muted: #98989d;
+          --line: #38383a;
+          --seg: #2c2c2e;
+          --seg-on: #48484a;
+          --accent: #7d7aff;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        width: 280px;
+        padding: 14px;
+        font: 13px/1.4 -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      header { display: flex; align-items: center; justify-content: space-between; }
+      h1 { margin: 0; font-size: 15px; font-weight: 600; }
+      .status { margin: 10px 0 12px; color: var(--muted); }
+      .status b { color: var(--fg); font-weight: 500; }
+      .host { font-weight: 600; margin-bottom: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .seg { display: flex; background: var(--seg); border-radius: 8px; padding: 2px; }
+      .seg button {
+        flex: 1; border: 0; background: transparent; color: var(--fg); font: inherit;
+        padding: 5px 0; border-radius: 6px; cursor: pointer;
+      }
+      .seg button[aria-pressed='true'] { background: var(--seg-on); box-shadow: 0 1px 2px rgb(0 0 0 / 0.15); font-weight: 600; }
+      .hint { margin-top: 8px; color: var(--muted); font-size: 12px; }
+      .switch { position: relative; width: 34px; height: 20px; }
+      .switch input { opacity: 0; width: 0; height: 0; }
+      .switch span {
+        position: absolute; inset: 0; background: var(--line); border-radius: 10px; cursor: pointer; transition: background 0.15s;
+      }
+      .switch span::after {
+        content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+        background: #fff; transition: transform 0.15s; box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+      }
+      .switch input:checked + span { background: var(--accent); }
+      .switch input:checked + span::after { transform: translateX(14px); }
+      #site[hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Dusk</h1>
+      <label class="switch" title="Turn Dusk on or off everywhere">
+        <input type="checkbox" id="enabled" />
+        <span></span>
+      </label>
+    </header>
+    <div class="status" id="status"></div>
+    <section id="site" hidden>
+      <div class="host" id="host"></div>
+      <div class="seg" role="group">
+        <button data-mode="auto">Auto</button>
+        <button data-mode="always">Always</button>
+        <button data-mode="never">Never</button>
+      </div>
+      <div class="hint" id="hint"></div>
+    </section>
+    <script src="popup.js"></script>
+  </body>
+</html>

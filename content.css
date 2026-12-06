@@ -1,0 +1,49 @@
+/*
+ * Inverting the root turns white into #121212 and black into #ededed; hue-rotate keeps
+ * colours roughly the same hue. Media gets a second full inversion so photos and video
+ * come back close to their real colours (slightly dimmed by the 0.93 strength).
+ * content.js marks text-free layers with a stylesheet background image as
+ * [data-dusk-media] so they count as media too.
+ * SVG images stay inverted: they are mostly dark single-colour icons that would
+ * otherwise vanish on the dark background.
+ */
+html[data-dusk] {
+  filter: invert(0.93) hue-rotate(180deg) !important;
+}
+
+/* Chrome paints the default canvas outside the root filter, so a page with no background
+ * of its own keeps white margins. A root background is filtered: give it one at zero
+ * specificity so any page rule wins. content.js treats this exact colour as "unset". */
+:where(html[data-dusk]) {
+  background-color: #fffffe;
+}
+
+html[data-dusk]
+  :is(
+    img:not([src*=".svg" i]),
+    picture,
+    video,
+    canvas,
+    embed,
+    object,
+    iframe[src*="youtube" i],
+    iframe[src*="vimeo" i],
+    iframe[src*="maps.google" i],
+    iframe[src*="google.com/maps" i],
+    [style*="url(" i],
+    [data-dusk-media]
+  ):not(
+    :is(
+        img:not([src*=".svg" i]),
+        picture,
+        video,
+        canvas,
+        embed,
+        object,
+        [style*="url(" i],
+        [data-dusk-media]
+      )
+      *
+  ) {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
